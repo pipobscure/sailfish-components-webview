@@ -33,7 +33,8 @@ Timer {
         "embed:prompt":         "promptPopup",
         "embed:login":          "passwordManagerPopup",
         "embed:auth":           "authPopup",
-        "embed:permissions":  { "geolocation": "locationPermissionPopup" },
+        "embed:permissions":  { "geolocation": "locationPermissionPopup",
+                                "desktopNotification": "notificationPermissionPopup" },
         "embed:webrtcrequest":  "webrtcPermissionPopup",
         "embed:popupblocked":   "blockedTabPopup",
         "embed:select":         "selectorPopup"
@@ -162,7 +163,7 @@ Timer {
         case "embed:login":         login(data);    break;
         case "embed:auth":          auth(data);     break;
         case "embed:permissions": {
-            if (data.title === "geolocation") {
+            if (data.title === "geolocation" || data.title === "desktopNotification") {
                 permissions(data)
             } else {
                 // Currently we don't support other permission requests.
@@ -412,7 +413,7 @@ Timer {
                 "checkedDontAsk": popup.rememberValue,
                 "id": data.id
             })
-            if (!Popups.LocationSettings.locationEnabled) {
+            if (data.title === "geolocation" && !Popups.LocationSettings.locationEnabled) {
                 positioningDisabledNotice.show()
             }
         }

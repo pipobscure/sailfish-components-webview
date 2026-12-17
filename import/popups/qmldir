@@ -20,6 +20,7 @@ AlertDialog 1.0 AlertDialog.qml
 AuthDialog 1.0 AuthDialog.qml
 ConfirmDialog 1.0 ConfirmDialog.qml
 LocationDialog 1.0 LocationDialog.qml
+NotificationPermissionDialog 1.0 NotificationPermissionDialog.qml
 WebrtcPermissionDialog 1.0 WebrtcPermissionDialog.qml
 PasswordManagerDialog 1.0 PasswordManagerDialog.qml
 PromptDialog 1.0 PromptDialog.qml
